@@ -1,9 +1,12 @@
-# Farhan & Ayesha — Wedding Invitation
+# Ayesha Sayyed & Farhan Sayyed — Nikah Invitation
 
-A single-page wedding invitation: velvet curtain gate, Quran verse, couple intro,
-"Our story", a scratch-to-reveal date card, live countdown, colour-coded events,
-venue, RSVP, blessing, contact and a share button. One file, no build step,
-no dependencies.
+A single-page Nikah invitation plus a printable/shareable invitation card.
+
+- `index.html` — the animated invite (curtain gate, Qur'an verse, couple intro,
+  "Our story", scratch-to-reveal date, countdown, Haldi/Mehndi/Nikah, venue,
+  RSVP, du'a, contact, share).
+- `card.html` — the formal invitation card layout (print-ready, 1080×1350).
+- `invitation-card.png` — the card rendered as an image for WhatsApp.
 
 ## Run it
 
@@ -12,59 +15,47 @@ cd wedding-invite
 node server.js
 ```
 
-Open **http://localhost:5173**. Or just double-click `index.html`.
+Open **http://localhost:5173** · card at **http://localhost:5173/card.html**
 
-## Personalise (all in `index.html`)
+## The details currently in the invite
+
+| | |
+|---|---|
+| Hosts | Mr. & Mrs. Irfan Sayyed |
+| Bride | Ayesha Sayyed — Grand-d/o. Late Mrs. Niyazbee & Late Mr. Jafar Sayyed |
+| Groom | Farhan Sayyed — S/o. Mr. Ayaz Abbas Sayyed |
+| Nikah | Friday, 1 January 2027 · 22nd Rajjab 1448 · After Namaz-e-Maghrib |
+| Venue | Malhar Lawn, Wedding & Party Hall, Near Baiganwadi Signal, Opp. Manish Company, Govandi Station Road, Govandi, Mumbai – 400043 |
+| Compliments | Sayyed Family, Relatives & Friends |
+| Events | Haldi, Mehendi, Nikah |
+
+## Personalise
 
 | What | Where |
 |---|---|
-| **Wedding date/time** | `<body data-date="2027-01-01T19:00:00+05:30">` — drives the gate, hero, scratch card, countdown and calendar |
-| Names | Search `Farhan`, `Ayesha` |
-| Parents | `Mr. & Mrs. Farooq Ahmed`, `Mr. & Mrs. Imran Khan` |
-| Our story | The `<!-- STORY -->` block (3 milestones) |
-| Events | The `<!-- EVENTS -->` block; each card has a colour class (`event--mehendi`, `--qawwali`, `--nikah`, `--walima`) |
-| Venue + maps | `<!-- VENUE -->`; replace the `maps/search/?api=1&query=...` links |
-| RSVP deadline | Search `20 December 2026` |
-| Phone numbers | `<!-- CONTACT -->` |
-| Footer line | `<footer>` |
-| Page title / share text | `<title>`, `<meta name="description">`, `<meta property="og:*">` |
+| Date/time | `<body data-date="2027-01-01T18:30:00+05:30">` in `index.html` |
+| Names / parents | `index.html` and `card.html` |
+| Events | `<!-- EVENTS -->` in `index.html` |
+| Venue + maps | `<!-- VENUE -->` in `index.html` |
+| Phone numbers | `<!-- CONTACT -->` in `index.html` |
+| Printable card | `card.html` |
+| Music | drop `music.mp3` next to `index.html` |
 
-Changing `data-date` updates the gate date, hero date, weekday, scratch card,
-countdown and "The date is …" message. Event cards and the RSVP deadline are
-separate text — edit those directly.
+Re-render the card image after editing `card.html`:
 
-### Music
-
-Drop an `mp3` named `music.mp3` in this folder. The toggle appears on its own and
-music starts when the gate opens (browsers need that first tap).
-
-### Photos
-
-No photos are included. Add them under the welcome section:
-
-```html
-<img src="couple.jpg" alt="Farhan and Ayesha" style="border-radius:18px;margin-top:32px">
+```bash
+node make-card.js
 ```
 
-## What works
+(needs Playwright + Chrome; run once with `npm i playwright-core`)
 
-- Curtain gate opens on tap, unlocks scroll, starts music, drops rose petals.
-- Gold dust particles in the hero, shimmering gold names, animated aurora backdrop.
-- Scratch card: canvas erase with mouse/finger/stylus, auto-reveals at ~50%,
-  plus a **Reveal date** button for keyboard/screen-reader users.
-- Countdown ticks with a small flip animation; shows a message on the day.
-- **Add to calendar** downloads `.ics`; **Google Calendar** opens a prefilled event.
-- **Copy address**, **Share invite** (native share sheet, else copies link).
-- RSVP validates name + email, saves to `localStorage`, shows a thank-you.
-- Scroll-reveal sections, scroll progress bar, reduced-motion support, mobile-first.
+## Still to fill in
+
+- Phone numbers for RSVP/queries (currently placeholders).
+- Haldi and Mehendi dates, times and venue (currently 30/31 Dec 2026, Sayyed Residence).
 
 ## Limits
 
-- RSVP is stored **on the guest's device only**. For real replies, post the form
-  to Formspree / Google Apps Script / Supabase in the submit handler.
-- Original design and artwork (CSS/SVG). Not a copy of any purchased template.
-- Fonts come from Google Fonts; offline it falls back to Georgia/system.
-
-## Deploy
-
-Drag the folder into Netlify, or `npx vercel deploy`, or push to GitHub Pages.
+- RSVP is saved on the guest's device only. Hook the form to Formspree /
+  Google Apps Script / Supabase for real replies.
+- Original design and artwork (CSS + SVG). Not copied from any paid template.
